@@ -4,6 +4,16 @@
 
 Specification history and working instructions of the AI Delivery Orchestrator blueprint
 
+Specification history of the AI Delivery Orchestrator blueprint, mostly in Polish: repository architecture
+specifications v1.6 to v1.8, orchestrator specifications v4 to v6.1 with an audit, start and index notes,
+instruction packages as ZIP files, early logic auditor specifications, project instructions, and archived
+`ai-project-blueprint` ZIP releases v4 to v4.25 with an audit document. The note that came with the files names two
+current instruction tracks: `WYKONAWCZE_INSTRUKCJE_AKTUALNA_v1.0.1.md` (execution) and
+`META_INSTRUKCJE_AKTUALNA_v1.0.0.md` (methodology), both in `sources/original/_AKTUALNE_INSTRUKCJE/`.
+
+The 38 original files are in `sources/original/`, unchanged, and indexed in
+[SOURCES.md](SOURCES.md). No version has been approved yet, so `versions/` and `deliverables/` hold no documents.
+
 Created from AI Chat Blueprint 0.4.0.
 
 ## Target LLM compatibility
