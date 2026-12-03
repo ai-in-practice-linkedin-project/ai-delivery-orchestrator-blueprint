@@ -1,0 +1,2 @@
+# Keep the imported originals byte for byte.
+sources/original/** -text
