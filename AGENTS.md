@@ -50,7 +50,7 @@ Use PowerShell and Git. The generator and the optional bootstrap CI test require
 ## Install a delivered project from a ZIP (AI-assisted)
 
 One sentence from the owner is enough, for example "Install the project from this ZIP". It is the authorization
-for a local-only installation, including every local operation listed under One authorization below; it never
+for a local-only installation, including every local operation listed under One authorization in the shared procedure; it never
 authorizes publication. Do not ask for anything the archive answers.
 
 When the owner asks to install a project from a ZIP, perform the following steps on the machine that holds the archive. Read this section directly from the ZIP before extracting it, and perform the installation as the agent delivered inside that ZIP: `agents/project-generator-agent.md` when the archive contains it, otherwise `agents/github-agent.md`. Read that definition and the complete `deliverables/git-github.md` from the archive before extraction; never use an agent definition from outside the ZIP. Do not run the project generator to install an already delivered project.
