@@ -53,7 +53,9 @@ foreach ($file in @($policy, $snapshot, 'versions/v0.1/VERSION_NOTES.md')) {
     }
 }
 if ((Test-Path (Join-Path $root $policy)) -and (Test-Path (Join-Path $root $snapshot))) {
-    if ((Get-FileHash (Join-Path $root $policy)).Hash -ne (Get-FileHash (Join-Path $root $snapshot)).Hash) {
+    $published = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $root $policy)))
+    $frozen = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $root $snapshot)))
+    if ($published -cne $frozen) {
         $problems.Add("Approved procedure differs from $snapshot")
     }
 }
