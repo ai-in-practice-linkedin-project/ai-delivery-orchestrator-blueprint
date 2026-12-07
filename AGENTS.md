@@ -39,6 +39,10 @@ This is the one list of checks. Run them from the project root, in this order, a
 
 CI runs the secret scan and then the same checks.
 
+## Local Git procedure settings
+
+Use PowerShell and Git. The generator and the optional bootstrap CI test require Python 3.11 or newer. The required GitHub Actions workflow is `ci.yml`; the PR template is `.github/PULL_REQUEST_TEMPLATE.md`. The current Git instructions below apply until the owner approves the extracted procedure.
+
 ## Agents
 
 - `agents/github-agent.md`: Git and GitHub work under the rules below.
