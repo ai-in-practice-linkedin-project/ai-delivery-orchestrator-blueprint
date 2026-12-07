@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1 - 2026-12-07
+
+Approved the shared Git/GitHub procedure. Its frozen snapshot is `versions/v0.1/git-github.md`.
+
 ## Unreleased
 
 ### Version delta
