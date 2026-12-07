@@ -41,7 +41,7 @@ section of `AGENTS.md` directly from the archive, before extraction, acting as t
 inside the ZIP. The project is installed
 beside the ZIP; after successful verification the original ZIP is moved to the local `release/`
 directory. Each project has its own Git repository. The mandatory Environment and GitHub
-preflight in `AGENTS.md` covers missing tools, authentication and the mandatory
+preflight in [the approved procedure](deliverables/git-github.md) covers missing tools, authentication and the mandatory
 Gitleaks CLI history scan before any push. The scanner requires no license key.
 
 ## Save a copy to GitHub

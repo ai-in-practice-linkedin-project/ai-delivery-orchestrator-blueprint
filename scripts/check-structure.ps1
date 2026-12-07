@@ -45,6 +45,22 @@ Test-Lines 'CLAUDE.md' @('\A@AGENTS\.md\s*\z')
 Test-Lines '.gemini/settings.json' @('"AGENTS\.md"')
 foreach ($f in $agents) { Test-Lines $f (Get-Headings '##' 'Duties','Prohibitions','Tools') }
 
+$policy = 'deliverables/git-github.md'
+$snapshot = 'versions/v0.1/git-github.md'
+foreach ($file in @($policy, $snapshot, 'versions/v0.1/VERSION_NOTES.md')) {
+    if (-not (Test-Path -LiteralPath (Join-Path $root $file) -PathType Leaf)) {
+        $problems.Add("missing file: $file")
+    }
+}
+if ((Test-Path (Join-Path $root $policy)) -and (Test-Path (Join-Path $root $snapshot))) {
+    if ((Get-FileHash (Join-Path $root $policy)).Hash -ne (Get-FileHash (Join-Path $root $snapshot)).Hash) {
+        $problems.Add("Approved procedure differs from $snapshot")
+    }
+}
+foreach ($entry in @('AGENTS.md','agents/github-agent.md','README.md')) {
+    Test-Lines $entry @([regex]::Escape($policy))
+}
+
 if ($problems.Count -gt 0) {
     $problems | ForEach-Object { Write-Output "[FAIL] $_" }
     Write-Output "RESULT: failed - $($problems.Count) problem(s)."
