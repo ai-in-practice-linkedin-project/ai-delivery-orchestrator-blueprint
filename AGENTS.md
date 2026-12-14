@@ -47,6 +47,18 @@ Use PowerShell and Git. The generator and the optional bootstrap CI test require
 
 - `agents/github-agent.md`: Git and GitHub work under the shared procedure.
 
+## Use orchestrator in every project
+
+When the owner asks for Git or GitHub work in another project, for example "save a copy to GitHub"
+("Zapisz kopię na GitHub"), and that project has no `deliverables/git-github.md` of its own, the assistant follows
+`deliverables/git-github.md` of this project and acts as `agents/github-agent.md` of this project. Run
+`git pull --ff-only` here first so the newest procedure is used. A project with its own pinned copy keeps using it.
+
+At the start of every work session in Claude Code, check whether `~/.claude/CLAUDE.md` contains the line
+`For Git or GitHub work, follow the section "Use orchestrator in every project" of <absolute path of this project>\AGENTS.md.`
+If it is missing, ask the owner once whether to add it. On yes, append it with the absolute path filled in, so the
+orchestrator works in every project. On no, do not ask again in that session.
+
 ## Install a delivered project from a ZIP (AI-assisted)
 
 One sentence from the owner is enough, for example "Install the project from this ZIP". It is the authorization
