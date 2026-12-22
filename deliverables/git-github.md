@@ -16,6 +16,30 @@ gitleaks git --redact=100 --exit-code=1 "--log-opts=--all --full-history -m HEAD
 Stop on any nonzero exit. Never bypass the scan or disclose detected secrets. A successful scan
 does not prove that the repository contains no secrets.
 
+## Mandatory push guard
+
+After the history scan passes and before any push, run the owner's push guard on everything the push would send:
+every file version in the commits to be pushed, their file names, the commit messages with author and committer
+fields, and the branch or tag name. The guard is a local program that answers only `FAIL` or `<ok>`. It looks for
+the owner's personal data, other people's data and secrets. A clean Gitleaks scan does not replace it.
+
+The guard is kept in the owner's `push-guard` project, repository `https://github.com/ai-in-practice-linkedin-project/push-guard`, as a
+direct sibling folder of this project in the projects directory.
+
+- Before the first Git or GitHub work of a session, look for that folder. If it is missing, ask the owner once
+  whether to download it (`git clone` of the repository above into the sibling folder). If it is present, ask the
+  owner once whether to update it (`git pull --ff-only` there). On no, do not ask again in that session. Never
+  download or update it without the owner's yes.
+- Use only the guard version approved in the push-guard project (its `deliverables/`) and the pre-push command its
+  `README.md` names. Run it locally and without network.
+- The owner's profile is a file outside every repository. Give the guard its path as that README says. Never open,
+  print, copy or send the profile yourself.
+- `FAIL`, an error, a timeout or unreadable content stops the push. Report the file, the commit and the kind of
+  finding, never the value. Only the owner releases a false alarm.
+- If the push-guard project is missing, has no approved version or names no pre-push command, stop before the push
+  and report `push guard: not available`. Push only after the owner says in the current conversation to push
+  without the guard this time; that yes covers one push.
+
 ## One authorization for the installation scope (mandatory)
 
 Apply this rule to ZIP installation, new project generation and initial publication of an existing local project. At the start, establish the exact scope (local-only or publication, destination, and, for publication, exact GitHub `owner/repository` and visibility). Read-only discovery may precede authorization. Obtain one explicit owner authorization in the current conversation covering all as-needed operations in that scope:
@@ -36,13 +60,13 @@ The assistant owns execution, not just advice. Apply this preflight to ZIP insta
 ## Initial publication (only with explicit authorization)
 
 1. Run the project's local **Checks** from the project root, in order, and stop at the first failure. Create the initial local commit only after they pass. Verify the exact GitHub repository, visibility and existing authorization to create/use it and push `main`; do not ask for approval again if already covered. For a new remote, execute `gh repo create <owner>/<repo> --private --description "<description>"` (public only if explicitly requested). Do not use `--push`, `--source`, or initialize remote files. For an existing remote, verify it is the authorized repository. Never create a second repository to recover a failure.
-2. Read `gh api --hostname github.com repos/<owner>/<repo>` and verify `full_name`, `owner.type` (`User` or `Organization`) and the authorized visibility. Stop if these cannot be verified. The mandatory Gitleaks CLI scan works for either owner type and requires no license key or repository secret. Run the [mandatory history scan](#mandatory-history-scan) before the initial push.
+2. Read `gh api --hostname github.com repos/<owner>/<repo>` and verify `full_name`, `owner.type` (`User` or `Organization`) and the authorized visibility. Stop if these cannot be verified. The mandatory Gitleaks CLI scan works for either owner type and requires no license key or repository secret. Run the [mandatory history scan](#mandatory-history-scan) and then the [mandatory push guard](#mandatory-push-guard) before the initial push.
 3. Verify `git ls-remote <authorized-url>` exits successfully and returns no refs; verify the URL identifies the authorized repository. If `origin` is absent, add it; if it differs, stop rather than replacing it without authorization. Confirm the branch is `main` and record `git rev-parse HEAD`. Only then execute `git push -u origin main`. Never force-push. Check `gh run list --repo <owner>/<repo> --workflow <local-workflow> --branch main --event push --commit <sha> --limit 1`; allow for delayed appearance, then watch the exact run with `gh run watch <id> --repo <owner>/<repo> --exit-status`. Confirm the run completed successfully. If no matching successful run can be verified, report remote verification as incomplete and do not archive the ZIP.
 4. If interrupted after repository creation or a local commit, preserve both. Resume from the first unverified step after inspecting actual state, without rerunning the generator, recreating the remote, overwriting local files or blindly repeating a push. If refs already exist because a previous push succeeded, verify they match the authorized initial commit and verify its CI instead of republishing. If they differ, stop.
 
 ## Public portfolio release (separate explicit authorization)
 
-Keep repositories private by default. Before changing a private repository to public, obtain explicit authorization for that exact repository and visibility change. Create a fresh mirror clone of the authorized remote in a temporary directory outside the project, verify that it contains the advertised refs, and run the [mandatory history scan](#mandatory-history-scan) there (including all refs and HEAD). Stop if cloning, scanning or verification fails, or if the remote refs change after the scan. Verify the required CI on the intended published commit and review the material for non-secret private data, third-party rights and sensitive content before changing visibility. Do not assume a clean scan makes the content safe to publish. Never automatically make an existing repository public as part of installation.
+Keep repositories private by default. Before changing a private repository to public, obtain explicit authorization for that exact repository and visibility change. Create a fresh mirror clone of the authorized remote in a temporary directory outside the project, verify that it contains the advertised refs, and run the [mandatory history scan](#mandatory-history-scan) there (including all refs and HEAD), then the [mandatory push guard](#mandatory-push-guard) on the same clone. Stop if cloning, scanning or verification fails, or if the remote refs change after the scan. Verify the required CI on the intended published commit and review the material for non-secret private data, third-party rights and sensitive content before changing visibility. Do not assume a clean scan makes the content safe to publish. Never automatically make an existing repository public as part of installation.
 
 ## Branches, pull requests and merges
 
@@ -54,8 +78,8 @@ Keep repositories private by default. Before changing a private repository to pu
 - Merging, deleting files, branches or repositories, and anything else irreversible need the owner's explicit "yes" in the current conversation. A request to save a copy to GitHub, or any request that already says to merge, is that yes for squash-merging its own pull request after CI is green and deleting its working branch; do not ask again. If the owner asks to review first, wait.
 - If any command fails: stop, say in plain words what failed and in what state the work was left, and what to do next. Never continue silently and never report success.
 - Start work from `main`: first run `git remote -v`. If there is a remote, run `git switch main`, then `git pull --ff-only`. If it prints nothing, the project is local only: work on a branch from local `main`, run the checks and commit, and skip every pull, push and pull request step. Do not invent a remote. Publish only with the owner's explicit authorization for the exact `<owner>/<name>`, following the Environment and GitHub preflight and Initial publication procedure above.
-- Create a branch with `git switch -c <type>/<short-name>`. When the work is done: commit. With a remote, then run the [mandatory history scan](#mandatory-history-scan). Only if it passes, run `git push -u origin <branch>`, run `gh pr create --title "<type>: <short summary>" --body-file <file>`, where `<file>` is a copy of the locally specified PR template outside the repository (for example in `$env:TEMP`) with the Summary filled in and only the boxes ticked that you verified, then run `gh pr checks --watch` and report the result. If `gh pr checks --watch` says "no checks reported", wait 15 seconds (`Start-Sleep -Seconds 15`) and run it once more; stop only if it fails again. Merge only when CI is green and the owner's yes covers it (otherwise ask for it then): run `gh pr merge --squash --delete-branch`, then `git switch main` and `git pull --ff-only`.
-- When the owner asks to **save a copy to GitHub** (in Polish: "Zapisz kopię na GitHub"), follow the two rules above through to `main`: update `main`; if there are no changes to save, report that and create no empty branch or pull request; otherwise branch, check, commit, scan, push, open a pull request, wait for CI and, when it is green, squash-merge, delete the working branch, update local `main` and verify CI on `main`. This assigns no version numbers, tags or releases. The project needs a GitHub remote.
+- Create a branch with `git switch -c <type>/<short-name>`. When the work is done: commit. With a remote, then run the [mandatory history scan](#mandatory-history-scan) and the [mandatory push guard](#mandatory-push-guard). Only if the scan passes and the guard answers `<ok>`, or the owner released this one push as that section says, run `git push -u origin <branch>`, run `gh pr create --title "<type>: <short summary>" --body-file <file>`, where `<file>` is a copy of the locally specified PR template outside the repository (for example in `$env:TEMP`) with the Summary filled in and only the boxes ticked that you verified, then run `gh pr checks --watch` and report the result. If `gh pr checks --watch` says "no checks reported", wait 15 seconds (`Start-Sleep -Seconds 15`) and run it once more; stop only if it fails again. Merge only when CI is green and the owner's yes covers it (otherwise ask for it then): run `gh pr merge --squash --delete-branch`, then `git switch main` and `git pull --ff-only`.
+- When the owner asks to **save a copy to GitHub** (in Polish: "Zapisz kopię na GitHub"), follow the two rules above through to `main`: update `main`; if there are no changes to save, report that and create no empty branch or pull request; otherwise branch, check, commit, scan, run the push guard, push, open a pull request, wait for CI and, when it is green, squash-merge, delete the working branch, update local `main` and verify CI on `main`. This assigns no version numbers, tags or releases. The project needs a GitHub remote.
 
 ## Adoption and verification
 

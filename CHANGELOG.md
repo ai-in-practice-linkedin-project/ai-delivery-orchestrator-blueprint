@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2 - 2026-12-22
+
+The shared Git/GitHub procedure now requires the push guard before every push and names its repository. Its frozen
+snapshot is `versions/v0.2/git-github.md`.
+
 ## v0.1 - 2026-12-07
 
 Approved the shared Git/GitHub procedure. Its frozen snapshot is `versions/v0.1/git-github.md`.

@@ -47,6 +47,15 @@ Use PowerShell and Git. The generator and the optional bootstrap CI test require
 
 - `agents/github-agent.md`: Git and GitHub work under the shared procedure.
 
+## Push guard
+
+`deliverables/git-github.md` requires the owner's push guard before every push. The guard is a separate project:
+repository `https://github.com/ai-in-practice-linkedin-project/push-guard`, kept as the sibling folder `push-guard`
+beside this project. Whenever this project is cloned or updated (`git clone`, `git pull`), look for that folder.
+If it is missing, ask the owner once whether to download it there. If it is present, ask the owner once whether to
+update it with `git pull --ff-only`. On no, do not ask again in that session. Never download or update it without
+the owner's yes.
+
 ## Use orchestrator in every project
 
 When the owner asks for Git or GitHub work in another project, for example "save a copy to GitHub"
