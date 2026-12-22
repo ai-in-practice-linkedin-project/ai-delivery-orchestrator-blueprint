@@ -46,8 +46,8 @@ Test-Lines '.gemini/settings.json' @('"AGENTS\.md"')
 foreach ($f in $agents) { Test-Lines $f (Get-Headings '##' 'Duties','Prohibitions','Tools') }
 
 $policy = 'deliverables/git-github.md'
-$snapshot = 'versions/v0.1/git-github.md'
-foreach ($file in @($policy, $snapshot, 'versions/v0.1/VERSION_NOTES.md')) {
+$snapshot = 'versions/v0.2/git-github.md'
+foreach ($file in @($policy, $snapshot, 'versions/v0.2/VERSION_NOTES.md')) {
     if (-not (Test-Path -LiteralPath (Join-Path $root $file) -PathType Leaf)) {
         $problems.Add("missing file: $file")
     }

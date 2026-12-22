@@ -12,7 +12,9 @@ current instruction tracks: `WYKONAWCZE_INSTRUKCJE_AKTUALNA_v1.0.1.md` (executio
 `META_INSTRUKCJE_AKTUALNA_v1.0.0.md` (methodology), both in `sources/original/_AKTUALNE_INSTRUKCJE/`.
 
 The 38 original files are in `sources/original/`, unchanged, and indexed in
-[SOURCES.md](SOURCES.md). No version has been approved yet, so `versions/` and `deliverables/` hold no documents.
+[SOURCES.md](SOURCES.md). No version of the orchestrator specifications has been approved yet. The approved shared
+Git/GitHub procedure is [deliverables/git-github.md](deliverables/git-github.md), currently v0.2; its frozen
+snapshots are in `versions/`.
 
 Created from AI Chat Blueprint 0.4.0.
 
@@ -43,6 +45,15 @@ beside the ZIP; after successful verification the original ZIP is moved to the l
 directory. Each project has its own Git repository. The mandatory Environment and GitHub
 preflight in [the approved procedure](deliverables/git-github.md) covers missing tools, authentication and the mandatory
 Gitleaks CLI history scan before any push. The scanner requires no license key.
+
+## Push guard
+
+From v0.2 the approved procedure also requires the owner's push guard before every push: a local program that
+stops the owner's personal data, other people's data and secrets. It is a separate project,
+[push-guard]({URL}), kept as a sibling folder of this
+project. When you download or update this project, the AI assistant asks whether to download or update the guard
+too. While the guard has no approved version, the assistant stops before each push and asks you whether to push
+without it that one time.
 
 ## Save a copy to GitHub
 
