@@ -50,7 +50,7 @@ Gitleaks CLI history scan before any push. The scanner requires no license key.
 
 From v0.2 the approved procedure also requires the owner's push guard before every push: a local program that
 stops the owner's personal data, other people's data and secrets. It is a separate project,
-[push-guard]({URL}), kept as a sibling folder of this
+[push-guard](https://github.com/ai-in-practice-linkedin-project/push-guard), kept as a sibling folder of this
 project. When you download or update this project, the AI assistant asks whether to download or update the guard
 too. While the guard has no approved version, the assistant stops before each push and asks you whether to push
 without it that one time.
